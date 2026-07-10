@@ -1,8 +1,18 @@
 package com.amigoscode;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 import java.util.Objects;
 
+// Connect to db: docker exec -it postgres-spring-boot psql -U nquartey17 -d amigos -> \c amigos
+@Entity
 public class SoftwareEngineer {
+
+    @Id //Makes Integer id primary and the other variables columns
+    @GeneratedValue(strategy = GenerationType.IDENTITY) //auto generate id
     private Integer id;
     private String name;
     private String techStack;

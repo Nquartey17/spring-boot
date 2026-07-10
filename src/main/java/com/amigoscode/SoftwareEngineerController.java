@@ -11,10 +11,15 @@ import java.util.List;
 @RequestMapping("api/v1/software-engineers") // api/v1 for version 1
 public class SoftwareEngineerController {
 
+    private final SoftwareEngineerService softwareEngineerService;
+
+    public SoftwareEngineerController(SoftwareEngineerService softwareEngineerService) {
+        this.softwareEngineerService = softwareEngineerService;
+    }
+
     //Getmapping to retrieve, deletemapping to delete, putmapping to put, postmapping to post
     @GetMapping
     public List<SoftwareEngineer> getEngineers() {
-        return List.of(new SoftwareEngineer(1,"James","js, node, react, tailwindcss"),
-                new SoftwareEngineer(2,"Jamila","java, spring, springboot"));
+        return softwareEngineerService.getAllSoftwareEngineers();
     }
 }
